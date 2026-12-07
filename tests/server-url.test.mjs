@@ -6,7 +6,7 @@
  * Capture sends the API key to the configured server, so the address must be
  * HTTPS (plain http only for localhost) with no user name or password (audit
  * CAP-01). Reads serverUrlProblem() out of docs/index.html and checks it.
- * Run: node --test tests/
+ * Run: node --test
  */
 
 import { test } from 'node:test';

@@ -39,7 +39,7 @@ python3 -m http.server -d docs 8000
 # http://localhost:8000
 ```
 
-Tests (no install needed): `node --test tests/`. They run on every push.
+Tests (no install needed): `node --test`. They run on every push.
 
 ## Deploy
 
