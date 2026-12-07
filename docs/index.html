@@ -300,6 +300,19 @@
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
+    // The key goes to this server, so the address must be HTTPS (plain http
+    // only for this computer, while developing) and carry no user name or
+    // password (audit CAP-01). Returns the problem, or '' when it is fine.
+    function serverUrlProblem(server) {
+      let u;
+      try { u = new URL(server); } catch (e) { return 'That is not a complete web address (it should start with https://).'; }
+      if (u.username || u.password) return 'The address must not contain a user name or password.';
+      const local = ['localhost', '127.0.0.1', '[::1]'].includes(u.hostname);
+      if (u.protocol === 'https:') return '';
+      if (u.protocol === 'http:' && local) return '';
+      return 'The address must start with https:// so the API key is not sent in the clear. Plain http:// is accepted only for localhost while developing.';
+    }
+
     // --- Config panel ----------------------------------------------
     const serverInput = document.getElementById('server-url');
     const keyInput    = document.getElementById('api-key');
@@ -319,11 +332,11 @@
       const cfg = loadConfig();
       if (!cfg.server || !cfg.key) {
         statusEl.className = 'status';
-        statusEl.innerHTML = 'No server configured yet. Enter a URL + API key and click Save. The key is kept for this browser session only and is sent nowhere except the server above.';
+        statusEl.innerHTML = 'No server configured yet. Enter a URL + API key and click Save. The key is kept for this browser session only and is sent nowhere except the server above. Use a key only with a server you trust, and prefer a key limited to write that expires.';
         return;
       }
       statusEl.className = 'status ok';
-      statusEl.innerHTML = `Configured for <code>${escapeHtml(cfg.server)}</code> &nbsp;·&nbsp; <a href="#" id="btn-clear-config">Forget key</a>`;
+      statusEl.innerHTML = `Configured for <code>${escapeHtml(cfg.server)}</code>. Your key is sent only to <strong>${escapeHtml(new URL(cfg.server).host)}</strong>. &nbsp;·&nbsp; <a href="#" id="btn-clear-config">Forget key</a>`;
       const clear = document.getElementById('btn-clear-config');
       if (clear) clear.addEventListener('click', (e) => {
         e.preventDefault();
@@ -337,6 +350,8 @@
       const server = serverInput.value.trim().replace(/\/$/, '');
       const key = keyInput.value.trim();
       if (!server) { statusEl.className = 'status err'; statusEl.textContent = 'Server URL is required.'; return; }
+      const problem = serverUrlProblem(server);
+      if (problem) { statusEl.className = 'status err'; statusEl.textContent = problem; return; }
       saveConfig({ server, key });
       statusEl.className = 'status';
       statusEl.textContent = 'Saved. Probing /health…';
@@ -359,6 +374,7 @@
     async function apiRequest(method, path, body) {
       const cfg = loadConfig();
       if (!cfg.server) throw new Error('Server not configured — click Settings.');
+      if (serverUrlProblem(cfg.server)) throw new Error(serverUrlProblem(cfg.server) + ' Change it under Connection.');
       const headers = { 'Accept': 'application/json', ...(cfg.key ? { 'X-API-Key': cfg.key } : {}) };
       const init = { method, headers };
       if (body !== undefined && body !== null) {
