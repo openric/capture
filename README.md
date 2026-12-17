@@ -7,7 +7,7 @@ Sibling project: **[@openric/viewer](https://github.com/openric/viewer)**
 
 ## What it does
 
-- Create **Records**, **Agents**, **Repositories**, **Functions**, **Places**, **Rules**, **Activities**, **Instantiations**, and **Relations** (nine forms) against any OpenRiC-conformant server. It follows the write API of spec v0.61 as the reference service at ric.theahg.co.za serves it; the dual-read below keeps servers from spec v0.37 onwards working.
+- Create **Records**, **Agents**, **Repositories**, **Functions**, **Places**, **Rules**, **Activities**, **Instantiations**, and **Relations** (nine forms) against any OpenRiC-conformant server. It follows the write API of spec v0.61 as the reference service at ric.openric.org serves it; the dual-read below keeps servers from spec v0.37 onwards working.
 - Pull the taxonomy (type pickers) live from `/api/ric/v1/vocabulary/{taxonomy}`, so form options always match whatever taxonomy the server actually publishes.
 - Remember the server URL in `localStorage`; keep the API key for the browser session only (`sessionStorage`). The key is sent nowhere except the server you configured, and only over HTTPS (plain `http://` is accepted for `localhost` while developing).
 

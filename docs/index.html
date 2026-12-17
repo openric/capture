@@ -155,7 +155,7 @@
       <div class="row">
         <div>
           <label for="server-url">Server base URL</label>
-          <input id="server-url" placeholder="https://ric.theahg.co.za/api/ric/v1" />
+          <input id="server-url" placeholder="https://ric.openric.org/api/ric/v1" />
         </div>
         <div>
           <label for="api-key">API key (<code>write</code> + <code>delete</code> scope)</label>
@@ -320,7 +320,7 @@
     const statusEl    = document.getElementById('config-status');
 
     const initialCfg = loadConfig();
-    serverInput.value = initialCfg.server || 'https://ric.theahg.co.za/api/ric/v1';
+    serverInput.value = initialCfg.server || 'https://ric.openric.org/api/ric/v1';
     keyInput.value = initialCfg.key || '';
     renderConfigStatus();
 

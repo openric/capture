@@ -18,11 +18,11 @@ const src = html.match(/function serverUrlProblem\(server\) \{[\s\S]*?\n    \}\n
 const serverUrlProblem = new Function(`${src}; return serverUrlProblem;`)();
 
 test('https servers are accepted', () => {
-  assert.equal(serverUrlProblem('https://ric.theahg.co.za/api/ric/v1'), '');
+  assert.equal(serverUrlProblem('https://ric.openric.org/api/ric/v1'), '');
 });
 
 test('plain http is refused for a remote server', () => {
-  assert.match(serverUrlProblem('http://ric.theahg.co.za/api/ric/v1'), /https:\/\//);
+  assert.match(serverUrlProblem('http://ric.openric.org/api/ric/v1'), /https:\/\//);
 });
 
 test('plain http is accepted for localhost only', () => {
